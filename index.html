@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-ysbcCELla/qVuM9HEIkOCbMnohcsJvDtgA0XF+8M2LM=' 'sha256-yfX7CxCiHBGuLnzLpIzJYwJVr6roK9LSDv/hWUvF+NM='; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-ysbcCELla/qVuM9HEIkOCbMnohcsJvDtgA0XF+8M2LM=' 'sha256-ufOr6nRk2gXbV7wS96qIB/qiSv5I5LveBB+9E+YdKb4='; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Tu diario personal de cumbres: fotos, retos y estadísticas, sin cuentas y sin conexión.">
@@ -412,6 +412,14 @@ textarea.f{min-height:96px;resize:vertical}
 .ltable th{text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--line);padding:8px 10px}
 .ltable td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
 .themeSeg{display:flex;flex-wrap:wrap;gap:6px}
+.shareBody{padding:22px;display:grid;gap:12px;justify-items:center;text-align:center}
+.qr{width:min(260px,70vw);aspect-ratio:1;background:#fff;border-radius:20px;padding:14px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.qr svg{width:100%;height:100%;display:block}
+.shareUrl{margin:4px 0 0;font-weight:600;font-size:15px;word-break:break-all}
+.shareBody .small{max-width:44ch;margin:0}
+.shareActs{justify-content:center}
+.shareLink{display:inline-flex;align-items:center;gap:6px}
+
 input[list]::-webkit-calendar-picker-indicator{opacity:0;pointer-events:none}
 .promise{list-style:none;padding:0;margin:18px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font-size:14px;color:var(--mute)}
 .promise li{display:flex;align-items:center;gap:6px}
@@ -622,7 +630,7 @@ html[data-framed] body>*:not(#framed){display:none!important}
     </div>
     <div>
       <h2>Legal y contacto</h2>
-      <ul><li><a href="#privacidad">Privacidad y cookies</a></li><li><a href="#aviso-legal">Aviso legal</a></li><li><a href="https://github.com/Ignacioddv/diario-cumbres/issues" target="_blank" rel="noopener noreferrer">Contacto</a></li></ul>
+      <ul><li><a href="#privacidad">Privacidad y cookies</a></li><li><a href="#aviso-legal">Aviso legal</a></li><li><a href="#" data-share>Compartir la app</a></li><li><a href="https://github.com/Ignacioddv/diario-cumbres/issues" target="_blank" rel="noopener noreferrer">Contacto</a></li></ul>
     </div>
   </div>
   <p class="copy">© <span id="year"></span> Diario de cumbres · Sin cookies ni rastreo</p>
@@ -672,6 +680,24 @@ html[data-framed] body>*:not(#framed){display:none!important}
   </div>
 </div>
 
+<!-- Compartir la app -->
+<div class="veil" id="shareVeil">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <div class="shead"><h2 id="shareTitle">Compartir la app</h2><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
+    <div class="shareBody">
+      <div class="qr" id="qrBox"><svg role="img" aria-label="Código QR con el enlace a la app" xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 41 41" shape-rendering="crispEdges"><rect x="-4" y="-4" width="41" height="41" fill="#fff"/><path fill="#1c2321" d="M0 0h7v1.04h-7zM9 0h2v1.04h-2zM12 0h2v1.04h-2zM16 0h2v1.04h-2zM19 0h2v1.04h-2zM23 0h1v1.04h-1zM26 0h7v1.04h-7zM0 1h1v1.04h-1zM6 1h1v1.04h-1zM9 1h1v1.04h-1zM11 1h7v1.04h-7zM20 1h1v1.04h-1zM22 1h1v1.04h-1zM26 1h1v1.04h-1zM32 1h1v1.04h-1zM0 2h1v1.04h-1zM2 2h3v1.04h-3zM6 2h1v1.04h-1zM8 2h6v1.04h-6zM16 2h3v1.04h-3zM23 2h2v1.04h-2zM26 2h1v1.04h-1zM28 2h3v1.04h-3zM32 2h1v1.04h-1zM0 3h1v1.04h-1zM2 3h3v1.04h-3zM6 3h1v1.04h-1zM8 3h2v1.04h-2zM14 3h1v1.04h-1zM16 3h1v1.04h-1zM19 3h4v1.04h-4zM24 3h1v1.04h-1zM26 3h1v1.04h-1zM28 3h3v1.04h-3zM32 3h1v1.04h-1zM0 4h1v1.04h-1zM2 4h3v1.04h-3zM6 4h1v1.04h-1zM8 4h2v1.04h-2zM12 4h1v1.04h-1zM15 4h1v1.04h-1zM18 4h1v1.04h-1zM24 4h1v1.04h-1zM26 4h1v1.04h-1zM28 4h3v1.04h-3zM32 4h1v1.04h-1zM0 5h1v1.04h-1zM6 5h1v1.04h-1zM8 5h1v1.04h-1zM12 5h1v1.04h-1zM14 5h3v1.04h-3zM20 5h2v1.04h-2zM26 5h1v1.04h-1zM32 5h1v1.04h-1zM0 6h7v1.04h-7zM8 6h1v1.04h-1zM10 6h1v1.04h-1zM12 6h1v1.04h-1zM14 6h1v1.04h-1zM16 6h1v1.04h-1zM18 6h1v1.04h-1zM20 6h1v1.04h-1zM22 6h1v1.04h-1zM24 6h1v1.04h-1zM26 6h7v1.04h-7zM8 7h1v1.04h-1zM10 7h1v1.04h-1zM15 7h1v1.04h-1zM18 7h1v1.04h-1zM21 7h3v1.04h-3zM0 8h1v1.04h-1zM2 8h5v1.04h-5zM13 8h3v1.04h-3zM17 8h1v1.04h-1zM22 8h3v1.04h-3zM26 8h5v1.04h-5zM1 9h2v1.04h-2zM7 9h5v1.04h-5zM18 9h4v1.04h-4zM23 9h1v1.04h-1zM26 9h2v1.04h-2zM29 9h2v1.04h-2zM32 9h1v1.04h-1zM1 10h1v1.04h-1zM3 10h4v1.04h-4zM10 10h2v1.04h-2zM15 10h2v1.04h-2zM18 10h1v1.04h-1zM20 10h2v1.04h-2zM25 10h2v1.04h-2zM28 10h1v1.04h-1zM30 10h2v1.04h-2zM0 11h2v1.04h-2zM7 11h2v1.04h-2zM11 11h1v1.04h-1zM14 11h1v1.04h-1zM16 11h1v1.04h-1zM19 11h4v1.04h-4zM24 11h2v1.04h-2zM28 11h3v1.04h-3zM32 11h1v1.04h-1zM0 12h2v1.04h-2zM4 12h5v1.04h-5zM18 12h1v1.04h-1zM21 12h1v1.04h-1zM24 12h2v1.04h-2zM27 12h3v1.04h-3zM0 13h1v1.04h-1zM4 13h2v1.04h-2zM7 13h3v1.04h-3zM11 13h2v1.04h-2zM14 13h4v1.04h-4zM20 13h1v1.04h-1zM22 13h3v1.04h-3zM26 13h1v1.04h-1zM31 13h2v1.04h-2zM0 14h1v1.04h-1zM3 14h1v1.04h-1zM5 14h2v1.04h-2zM11 14h1v1.04h-1zM14 14h1v1.04h-1zM18 14h2v1.04h-2zM22 14h1v1.04h-1zM25 14h2v1.04h-2zM29 14h3v1.04h-3zM0 15h1v1.04h-1zM2 15h1v1.04h-1zM7 15h1v1.04h-1zM9 15h1v1.04h-1zM11 15h4v1.04h-4zM16 15h1v1.04h-1zM18 15h9v1.04h-9zM29 15h2v1.04h-2zM1 16h1v1.04h-1zM3 16h4v1.04h-4zM8 16h1v1.04h-1zM10 16h1v1.04h-1zM12 16h1v1.04h-1zM17 16h1v1.04h-1zM19 16h1v1.04h-1zM22 16h1v1.04h-1zM24 16h2v1.04h-2zM27 16h2v1.04h-2zM32 16h1v1.04h-1zM0 17h1v1.04h-1zM2 17h3v1.04h-3zM8 17h5v1.04h-5zM16 17h2v1.04h-2zM19 17h2v1.04h-2zM23 17h1v1.04h-1zM26 17h2v1.04h-2zM29 17h4v1.04h-4zM1 18h2v1.04h-2zM4 18h5v1.04h-5zM13 18h1v1.04h-1zM15 18h3v1.04h-3zM22 18h1v1.04h-1zM24 18h1v1.04h-1zM27 18h2v1.04h-2zM30 18h2v1.04h-2zM0 19h5v1.04h-5zM7 19h1v1.04h-1zM10 19h3v1.04h-3zM14 19h2v1.04h-2zM17 19h4v1.04h-4zM23 19h1v1.04h-1zM26 19h6v1.04h-6zM1 20h1v1.04h-1zM5 20h2v1.04h-2zM8 20h2v1.04h-2zM12 20h3v1.04h-3zM16 20h1v1.04h-1zM19 20h5v1.04h-5zM25 20h1v1.04h-1zM28 20h2v1.04h-2zM0 21h1v1.04h-1zM2 21h4v1.04h-4zM8 21h3v1.04h-3zM15 21h1v1.04h-1zM18 21h1v1.04h-1zM21 21h1v1.04h-1zM23 21h1v1.04h-1zM25 21h2v1.04h-2zM29 21h1v1.04h-1zM32 21h1v1.04h-1zM0 22h1v1.04h-1zM2 22h2v1.04h-2zM5 22h4v1.04h-4zM10 22h1v1.04h-1zM15 22h2v1.04h-2zM20 22h3v1.04h-3zM26 22h1v1.04h-1zM28 22h2v1.04h-2zM31 22h1v1.04h-1zM0 23h1v1.04h-1zM2 23h1v1.04h-1zM5 23h1v1.04h-1zM12 23h1v1.04h-1zM15 23h1v1.04h-1zM21 23h1v1.04h-1zM25 23h1v1.04h-1zM27 23h1v1.04h-1zM30 23h1v1.04h-1zM0 24h1v1.04h-1zM3 24h1v1.04h-1zM6 24h2v1.04h-2zM10 24h1v1.04h-1zM12 24h1v1.04h-1zM15 24h1v1.04h-1zM17 24h1v1.04h-1zM22 24h1v1.04h-1zM24 24h5v1.04h-5zM31 24h2v1.04h-2zM8 25h2v1.04h-2zM11 25h1v1.04h-1zM14 25h1v1.04h-1zM16 25h1v1.04h-1zM18 25h2v1.04h-2zM21 25h1v1.04h-1zM24 25h1v1.04h-1zM28 25h1v1.04h-1zM30 25h1v1.04h-1zM32 25h1v1.04h-1zM0 26h7v1.04h-7zM9 26h1v1.04h-1zM11 26h1v1.04h-1zM13 26h3v1.04h-3zM18 26h1v1.04h-1zM21 26h1v1.04h-1zM23 26h2v1.04h-2zM26 26h1v1.04h-1zM28 26h1v1.04h-1zM30 26h2v1.04h-2zM0 27h1v1.04h-1zM6 27h1v1.04h-1zM8 27h4v1.04h-4zM16 27h1v1.04h-1zM19 27h6v1.04h-6zM28 27h4v1.04h-4zM0 28h1v1.04h-1zM2 28h3v1.04h-3zM6 28h1v1.04h-1zM8 28h2v1.04h-2zM11 28h2v1.04h-2zM18 28h1v1.04h-1zM21 28h1v1.04h-1zM24 28h6v1.04h-6zM32 28h1v1.04h-1zM0 29h1v1.04h-1zM2 29h3v1.04h-3zM6 29h1v1.04h-1zM8 29h2v1.04h-2zM15 29h2v1.04h-2zM20 29h4v1.04h-4zM25 29h1v1.04h-1zM28 29h2v1.04h-2zM32 29h1v1.04h-1zM0 30h1v1.04h-1zM2 30h3v1.04h-3zM6 30h1v1.04h-1zM8 30h4v1.04h-4zM13 30h2v1.04h-2zM17 30h3v1.04h-3zM21 30h4v1.04h-4zM26 30h2v1.04h-2zM29 30h2v1.04h-2zM0 31h1v1.04h-1zM6 31h1v1.04h-1zM9 31h2v1.04h-2zM12 31h1v1.04h-1zM16 31h1v1.04h-1zM18 31h4v1.04h-4zM28 31h3v1.04h-3zM0 32h7v1.04h-7zM8 32h2v1.04h-2zM13 32h1v1.04h-1zM17 32h4v1.04h-4zM22 32h3v1.04h-3zM26 32h2v1.04h-2zM31 32h1v1.04h-1z"/></svg></div>
+      <p class="shareUrl"><span id="shareUrl">https://ignacioddv.github.io/diario-cumbres/</span></p>
+      <p class="small mute">Escanéalo con la cámara del móvil para abrir la app. Desde ahí se puede instalar. Es gratis, sin cuentas, y cada persona guarda su propio diario en su móvil.</p>
+      <div class="actions shareActs">
+        <button type="button" class="btn main" id="shareNative" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Compartir…</button>
+        <button type="button" class="btn" id="shareCopy">Copiar enlace</button>
+        <button type="button" class="btn" id="shareQr">Descargar QR</button>
+      </div>
+      <p class="small" id="shareMsg" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
 <!-- Detalle -->
 <div class="veil" id="detVeil"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dtitle" id="det"></div></div>
 
@@ -700,6 +726,11 @@ html[data-framed] body>*:not(#framed){display:none!important}
       <h3>Instalar la app</h3>
       <p class="small" id="installTxt"></p>
       <div class="actions" style="justify-content:flex-start"><button type="button" class="btn main" id="installBtn" hidden>Instalar en este dispositivo</button></div>
+    </div>
+    <div class="sec">
+      <h3>Compartir la app</h3>
+      <p class="small mute">Pásasela a tus compañeros de cordada con un enlace o un código QR.</p>
+      <div class="actions" style="justify-content:flex-start"><button type="button" class="btn" data-share>Compartir la app</button></div>
     </div>
     <div class="sec">
       <h3>Apariencia</h3>
@@ -1365,6 +1396,7 @@ $('wipeBtn').addEventListener('click',async()=>{
 /* ---------- eventos ---------- */
 document.addEventListener('click',async e=>{
   const t=e.target;
+  if(t.closest('[data-share]')){e.preventDefault();hide(true,true);return openShare()}
   if(t.closest('[data-new]'))return openForm(null);
   if(t.closest('[data-data]'))return openData();
   const la=t.closest('a[data-close][href^="#"]');if(la){e.preventDefault();if(sheetHist)pendingHash=la.getAttribute('href').slice(1);hide(true);if(!sheetHist&&!ignorePop&&pendingHash===null)location.hash=la.getAttribute('href').slice(1);return}
@@ -1436,6 +1468,31 @@ if(document.documentElement.hasAttribute('data-framed')){
   document.body.appendChild(m);
   throw new Error('framed');
 }
+
+
+/* ---------- compartir la app ---------- */
+const APP_URL='https://ignacioddv.github.io/diario-cumbres/';
+const SHARE_TEXT='Diario de cumbres: apunta tus cumbres con fotos, retos y estadísticas. Gratis, sin cuentas y funciona sin cobertura.';
+const framedView=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+function openShare(){$('shareMsg').textContent='';$('shareMsg').className='small';$('shareNative').hidden=!(navigator.share&&!framedView);show('shareVeil')}
+async function saveBlob(blob,name){
+  const dl=await dlP;
+  if(dl){try{await dl.save({filename:name,data:blob});return 'ok'}catch(err){if(err&&err.code==='declined')return 'declined';}}
+  if(framedView&&window.claude)return 'no';
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return 'ok';
+}
+$('shareNative').addEventListener('click',async()=>{try{await navigator.share({title:'Diario de cumbres',text:SHARE_TEXT,url:APP_URL})}catch(e){}});
+$('shareCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(APP_URL);$('shareMsg').textContent='Enlace copiado.';$('shareMsg').className='small okmsg'}catch(e){const r=document.createRange();r.selectNodeContents($('shareUrl'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);$('shareMsg').textContent='Selecciona el enlace y cópialo.'}});
+$('shareQr').addEventListener('click',async()=>{
+  try{
+    const svg=$('qrBox').querySelector('svg').outerHTML;
+    const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await im.decode();
+    const vb=$('qrBox').querySelector('svg').viewBox.baseVal,Z=Math.round(vb.width)*24;const c=document.createElement('canvas');c.width=c.height=Z;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,Z,Z);x.imageSmoothingEnabled=false;x.drawImage(im,0,0,Z,Z);
+    const blob=await new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(),'image/png'));
+    const r=await saveBlob(blob,'diario-cumbres-qr.png');
+    $('shareMsg').textContent=r==='ok'?'QR descargado.':r==='declined'?'Descarga cancelada.':'Aquí no se puede descargar; haz una captura de pantalla.';$('shareMsg').className=r==='ok'?'small okmsg':'small';
+  }catch(e){$('shareMsg').textContent='No se pudo crear la imagen; haz una captura de pantalla.'}
+});
 
 /* ---------- arranque y migración de versiones anteriores ---------- */
 (async()=>{

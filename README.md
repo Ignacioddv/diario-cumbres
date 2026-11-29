@@ -14,6 +14,8 @@ La tipografía Geist se distribuye bajo la SIL Open Font License 1.1 (ver `fonts
 
 Abrir la app: https://ignacioddv.github.io/diario-cumbres/
 
+Para compartirla: [código QR](qr.png) (también dentro de la app, en **Ajustes y datos → Compartir la app**).
+
 ## Seguridad
 
 Ver [SECURITY.md](SECURITY.md). Resumen: sin servidor ni dependencias externas, política de seguridad de contenido estricta y protección contra marcos.
