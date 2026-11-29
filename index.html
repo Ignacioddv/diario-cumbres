@@ -704,6 +704,7 @@ function banners(){
   $('banners').innerHTML=out.join('');
 }
 function timeline(){
+  document.querySelector('#v-diario .toolbar').hidden=!data.length;
   const used=[...new Set(data.map(d=>d.act).filter(a=>ACTS[a]))];
   if(act!=='all'&&!used.includes(act))act='all';
   $('actChips').innerHTML=used.length>1?['all',...used].map(a=>`<button type="button" class="chip" data-act="${a}" aria-pressed="${a===act}">${a==='all'?'Todas':ACTS[a]}</button>`).join(''):'';
@@ -1167,7 +1168,7 @@ const skyObs=new ResizeObserver(()=>sky());skyObs.observe($('fig'));
   let d,s;try{d=await store.get('data');s=await store.get('settings')}catch(e){}
   if(d===undefined||d===null){try{const old=JSON.parse(localStorage.getItem('diario-cumbres-v1'));if(Array.isArray(old))d=old}catch(e){}}
   try{for(const [k,b] of await store.allPhotos()){if(b instanceof Blob){BLOB.set(k,b);PH.set(k,URL.createObjectURL(b))}}}catch(e){}
-  const raw=Array.isArray(d)?d:SAMPLE.slice();data=sanitize(raw);let migrated=data.length!==raw.length;if(s&&typeof s==='object')settings={...settings,...s};
+  const raw=(Array.isArray(d)?d:[]).filter(x=>!(x&&x.sample));data=sanitize(raw);let migrated=data.length!==(Array.isArray(d)?d.length:0);if(s&&typeof s==='object')settings={...settings,...s};
   for(const e of data){if(!Array.isArray(e.photos))e.photos=[];if(okImg(e.photo)){try{e.photos.unshift(await addPhoto(dataURLtoBlob(e.photo)))}catch(x){}migrated=true}if('photo' in e){delete e.photo;migrated=true}}
   if(okImg(settings.coverImg)){try{const id=await addPhoto(dataURLtoBlob(settings.coverImg));settings.coverCustom=id;if(settings.cover==='custom')settings.cover=id}catch(x){}delete settings.coverImg;migrated=true}
   if(settings.cover==='custom')settings.cover='auto';
