@@ -1,6 +1,6 @@
 // Diario de cumbres: funcionamiento sin conexión.
 // Al publicar cambios en index.html, sube el número de VERSION para que los móviles se actualicen.
-const VERSION = 'cumbres-v7';
+const VERSION = 'cumbres-v8';
 const SHELL = [
   './',
   './index.html',
@@ -32,7 +32,7 @@ function networkFirst(req, fallbackUrl) {
       .then((r) => r || caches.match('./index.html'));
     const timer = setTimeout(() => { if (!done) fromCache().then((r) => { if (r && !done) { done = true; resolve(r); } }); }, 3500);
     fetch(req, { cache: 'no-cache' }).then((res) => {
-      if (res && res.ok) {
+      if (res && res.ok && res.type === 'basic') {
         const copy = res.clone();
         caches.open(VERSION).then((c) => c.put(fallbackUrl || req, copy));
       }

@@ -14,6 +14,10 @@ La tipografía Geist se distribuye bajo la SIL Open Font License 1.1 (ver `fonts
 
 Abrir la app: https://ignacioddv.github.io/diario-cumbres/
 
+## Seguridad
+
+Ver [SECURITY.md](SECURITY.md). Resumen: sin servidor ni dependencias externas, política de seguridad de contenido estricta y protección contra marcos.
+
 ## Actualizar
 
-Al cambiar `index.html`, sube también el número de `VERSION` en `sw.js` (por ejemplo, de `cumbres-v1` a `cumbres-v2`) para que los móviles que ya la tienen instalada reciban la nueva versión.
+Al cambiar un `<script>` de `index.html`, ejecuta `python3 tools/actualizar-csp.py` (si no, el navegador bloqueará el script y la app no arrancará). Sube también el número de `VERSION` en `sw.js` (por ejemplo, de `cumbres-v1` a `cumbres-v2`) para que los móviles que ya la tienen instalada reciban la nueva versión.
