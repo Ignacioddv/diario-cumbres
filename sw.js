@@ -1,6 +1,6 @@
 // Diario de cumbres: funcionamiento sin conexión.
 // Al publicar cambios en index.html, sube el número de VERSION para que los móviles se actualicen.
-const VERSION = 'cumbres-v5';
+const VERSION = 'cumbres-v6';
 const SHELL = [
   './',
   './index.html',
@@ -11,7 +11,6 @@ const SHELL = [
   './icon-512.png',
   './icon-maskable-512.png'
 ];
-const FONTS = 'cumbres-fuentes';
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
@@ -20,7 +19,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== VERSION && k !== FONTS).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -49,17 +48,6 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-
-  // Fuentes de Google: guardar la primera vez y servir desde la copia después.
-  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
-    e.respondWith(
-      caches.open(FONTS).then((c) => c.match(req).then((hit) => hit || fetch(req).then((res) => {
-        if (res && (res.ok || res.type === 'opaque')) c.put(req, res.clone());
-        return res;
-      }).catch(() => hit || Response.error())))
-    );
-    return;
-  }
 
   if (url.origin !== self.location.origin) return;
 
