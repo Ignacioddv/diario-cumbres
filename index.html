@@ -410,6 +410,23 @@ textarea.f{min-height:96px;resize:vertical}
 .ltable th{text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--line);padding:8px 10px}
 .ltable td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
 .themeSeg{display:flex;flex-wrap:wrap;gap:6px}
+input[list]::-webkit-calendar-picker-indicator{opacity:0;pointer-events:none}
+.promise{list-style:none;padding:0;margin:18px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font-size:14px;color:var(--mute)}
+.promise li{display:flex;align-items:center;gap:6px}
+.promise li::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--pine-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4.5 8.2 2.2 2.2 4.8-4.8' fill='none' stroke='%232f5d50' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.empty .actions{justify-content:center;margin-top:22px}
+.empty .actions .btn{margin-top:0}
+.banner.install{background:var(--pine);border-color:var(--pine);color:var(--on-pine)}
+.banner.install .btn{background:transparent;color:var(--on-pine);border-color:color-mix(in srgb,var(--on-pine) 45%,transparent)}
+.banner.install .btn.main{background:var(--on-pine);color:var(--pine);border-color:var(--on-pine)}
+.tinfo .tt{display:block;font-size:clamp(17px,1.6vw,20px);font-weight:700;letter-spacing:-.02em;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:600px){
+  .goal{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;padding:18px;border-radius:20px}
+  .goal .gicon{width:44px;height:44px;border-radius:14px}
+  .gbody{margin-top:0}
+  .goals{gap:12px}
+  .tinfo .tt{font-size:15.5px}
+}
 @media(max-width:760px){.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
 </style>
 </head>
@@ -485,7 +502,8 @@ textarea.f{min-height:96px;resize:vertical}
       <p class="eyebrow">Tus números</p>
       <h1 id="h-est">Estadísticas</h1>
       <div class="chips" id="yearChips"></div>
-      <div class="panels">
+      <div class="empty" id="statsEmpty" hidden><h2>Aún no hay números</h2><p>Cuando apuntes tus cumbres verás aquí tus récords, tu calendario de salidas y tu desnivel por meses.</p><div class="actions"><button class="btn main" type="button" data-new>Añadir cumbre</button></div></div>
+      <div class="panels" id="panels">
         <div class="panel wide"><div class="big" id="bigStats"></div></div>
         <div class="panel wide"><h3>Récords personales <small id="recNote"></small></h3><div class="recs" id="recs"></div></div>
         <div class="panel wide"><h3 id="calTitle">Calendario</h3><div id="cal"></div></div>
@@ -540,7 +558,7 @@ textarea.f{min-height:96px;resize:vertical}
           <thead><tr><th>Nombre</th><th>Tipo</th><th>Para qué</th><th>Duración</th></tr></thead>
           <tbody>
             <tr><td><code>diario-cumbres</code></td><td>IndexedDB</td><td>Tus cumbres, fotos y ajustes</td><td>Hasta que lo borres</td></tr>
-            <tr><td><code>dc-ui</code></td><td>localStorage</td><td>Recordar el orden, el filtro y el año elegidos</td><td>Hasta que lo borres</td></tr>
+            <tr><td><code>dc-ui</code></td><td>localStorage</td><td>Recordar el orden, el filtro y el año elegidos, y los avisos que cierras</td><td>Hasta que lo borres</td></tr>
             <tr><td><code>dc-theme</code></td><td>localStorage</td><td>Recordar el tema claro u oscuro</td><td>Hasta que lo borres</td></tr>
             <tr><td><code>dc-data</code>, <code>dc-settings</code></td><td>localStorage</td><td>Solo si tu navegador no permite IndexedDB: tu diario y tus ajustes</td><td>Hasta que lo borres</td></tr>
             <tr><td><code>cumbres-v…</code></td><td>Caché del navegador</td><td>Los archivos de la app, para abrirla sin conexión</td><td>Se renueva con cada versión</td></tr>
@@ -767,7 +785,7 @@ function sanitize(list){
   return out;
 }
 let ui={};try{ui=JSON.parse(localStorage.getItem('dc-ui'))||{}}catch(e){}
-const saveUi=()=>{try{localStorage.setItem('dc-ui',JSON.stringify({sort:$('sort').value,act,statYear}))}catch(e){}};
+const saveUi=()=>{try{localStorage.setItem('dc-ui',JSON.stringify({sort:$('sort').value,act,statYear,installHidden:!!ui.installHidden}))}catch(e){}};
 
 /* ---------- almacenamiento: IndexedDB (datos + fotos como Blob) ---------- */
 function openDB(){return new Promise((res,rej)=>{try{const r=indexedDB.open('diario-cumbres',2);
@@ -846,7 +864,7 @@ function coverItem(){
   return d?{src:PH.get(photosOf(d)[0]),label:d.name+' · '+fmtDate(d.date),id:d.id}:null;
 }
 function cover(){
-  const it=coverItem();
+  const it=coverItem();$('coverBtn').hidden=!data.length&&!settings.coverCustom;
   $('cover').hidden=!it;$('hero').classList.toggle('hasCover',!!it);
   $('cover').innerHTML=it?`<img src="${esc(it.src)}" alt="">`:'';
   $('coverCredit').hidden=!(it&&it.label);$('coverCredit').textContent=it?.label||'';if(it&&it.id){$('coverCredit').dataset.open=it.id;$('coverCredit').setAttribute('aria-label','Portada: '+it.label+'. Abrir cumbre')}else delete $('coverCredit').dataset.open;
@@ -896,7 +914,7 @@ function card(d){
   const st=[n0(d.alt)+' m',d.gain?'+'+n0(d.gain)+' m':'',d.time?fmtTime(d.time)+' h':''].filter(Boolean).join(' · ');
   return `<button class="card" type="button" data-open="${esc(d.id)}" aria-label="${esc(d.name)}, ${esc(fmtDate(d.date))}"><span class="thumb">${pic(d)}</span>
   <span class="kind"><i class="dot d-${esc(d.diff)}" title="${esc(DIFF[d.diff]||'')}"></i>${esc(ACTS[d.act]||'Montaña')}</span>${d.sample?'<span class="badge">Ejemplo</span>':''}${np>1?`<span class="badge">${camIcon}${np}</span>`:''}
-  <span class="tinfo"><h3>${esc(d.name)}</h3><p>${esc(fmtDate(d.date))}${d.zone?' · '+esc(d.zone):''}</p><p class="tstats">${st}</p></span></button>`;
+  <span class="tinfo"><span class="tt">${esc(d.name)}</span><p>${esc(fmtDate(d.date))}${d.zone?' · '+esc(d.zone):''}</p><p class="tstats">${st}</p></span></button>`;
 }
 function banners(){
   const out=[];
@@ -904,6 +922,7 @@ function banners(){
   if(!store.ok)out.push(`<div class="banner"><p>Este navegador no permite guardar fotos ni datos de forma segura (quizá estás en modo privado). Lo que apuntes puede perderse.</p></div>`);
   const r=real().length,last=settings.lastBackup||0,changed=(settings.lastChange||0)>last;
   if(!hideBackupBanner&&r>=3&&changed&&Date.now()-last>30*864e5)out.push(`<div class="banner"><p>${last?'Hace más de un mes que no haces':'Aún no has hecho'} una copia de seguridad de tu diario.</p><div class="acts"><button type="button" class="btn main" data-data>Hacer copia</button><button type="button" class="btn" id="laterBackup">Luego</button></div></div>`);
+  if(typeof installBanner==='function'){const ib=installBanner();if(ib)out.unshift(ib)}
   $('banners').innerHTML=out.join('');
 }
 function timeline(){
@@ -915,7 +934,7 @@ function timeline(){
   const rows=data.filter(d=>(act==='all'||d.act===act)&&(!q||deacc([d.name,d.zone,d.who,d.notes,ACTS[d.act]].join(' ')).includes(q)));
   const cmp={date:(a,b)=>(b.date||'').localeCompare(a.date||''),alt:(a,b)=>b.alt-a.alt,gain:(a,b)=>(+b.gain||0)-(+a.gain||0),rating:(a,b)=>(+b.rating||0)-(+a.rating||0)||(b.date||'').localeCompare(a.date||'')}[sort];
   rows.sort(cmp);
-  if(!data.length){$('timeline').innerHTML=`<div class="empty"><h2>Tu diario está vacío</h2><p class="mute">Apunta tu primera cumbre y empieza a levantar tu cordillera.</p><button class="btn main" type="button" data-new>Añadir cumbre</button></div>`;return}
+  if(!data.length){$('timeline').innerHTML=`<div class="empty"><h2>Tu diario está vacío</h2><p>Apunta tu primera cumbre y empieza a levantar tu cordillera.</p><ul class="promise"><li>Se guarda solo en este dispositivo</li><li>Sin cuentas ni cookies</li><li>Copia de seguridad cuando quieras</li></ul><div class="actions"><button class="btn main" type="button" data-new>Añadir cumbre</button><button class="btn" type="button" data-data>Restaurar una copia</button></div></div>`;return}
   const filtered=q||act!=='all';
   const head=filtered?`<p class="resCount" role="status">${rows.length?`${rows.length} de ${data.length} cumbres`:'Ninguna cumbre coincide.'}<button type="button" class="chip" id="clearFilters">Quitar filtros</button></p>`:'';
   if(!rows.length){$('timeline').innerHTML=head;return}
@@ -982,7 +1001,7 @@ let ic={};
 function pace(n){
   const now=new Date(),start=new Date(now.getFullYear(),0,1),doy=Math.floor((now-start)/864e5)+1,len=(now.getFullYear()%4===0)?366:365;
   if(!n||doy<14||n>=settings.goal)return '';
-  const proj=Math.round(n/doy*len);
+  const proj=Math.round(n/doy*len);if(proj<=n||proj<2)return '';
   return proj>=settings.goal?` A este ritmo llegarás a unas ${proj}.`:` A este ritmo te quedarás en unas ${proj}.`;
 }
 function goalList(){
@@ -1059,6 +1078,7 @@ function hbars(el,pairs){
   $(el).innerHTML=pairs.length?pairs.map(([k,v,c])=>`<div class="hrow"><span title="${k}">${k}</span><div class="bar"><i style="width:${v/max*100}%;${c?'background:'+c:''}"></i></div><span class="v num">${n0(v)}</span></div>`).join(''):'<p class="mute small">Sin datos todavía.</p>';
 }
 function stats(){
+  $('statsEmpty').hidden=!!data.length;$('panels').hidden=!data.length;
   const ys=[...new Set(data.map(d=>(d.date||'').slice(0,4)).filter(Boolean))].sort().reverse();
   if(statYear!=='all'&&!ys.includes(statYear))statYear='all';
   $('yearChips').innerHTML=ys.length?['all',...ys].map(y=>`<button type="button" class="chip" data-year="${esc(y)}" aria-pressed="${y===statYear}">${y==='all'?'Siempre':esc(y)}</button>`).join(''):'';
@@ -1091,15 +1111,16 @@ function go(){
 
 /* ---------- hojas: abrir, cerrar, foco ---------- */
 const stack=[];
-function show(v){const el=$(v);if(!el.classList.contains('on')){stack.push({v,from:document.activeElement});el.classList.add('on')}document.body.style.overflow='hidden';const f=el.querySelector('[data-autofocus]')||el.querySelector('[data-close]');if(f)try{f.focus({preventScroll:true})}catch(e){f.focus()}}
+let sheetHist=false,ignorePop=false,pendingHash=null;
+function show(v){const el=$(v);if(!stack.length&&!sheetHist){try{history.pushState({dcSheet:1},'');sheetHist=true}catch(e){}}if(!el.classList.contains('on')){stack.push({v,from:document.activeElement});el.classList.add('on')}document.body.style.overflow='hidden';const f=el.querySelector('[data-autofocus]')||el.querySelector('[data-close]');if(f)try{f.focus({preventScroll:true})}catch(e){f.focus()}}
 function tryClose(){
   const top=stack[stack.length-1];
   if(top&&top.v==='formVeil'&&$('f-discard').hidden&&formState()!==formSnap){$('f-discard').hidden=false;$('f-keep').focus();return}
   hide();
 }
-function hide(all){
+function hide(all,keepHist){
   while(stack.length){const t=stack.pop();$(t.v).classList.remove('on');if(t.v==='formVeil'){draft={};gc()}if(!all){if(t.from&&document.contains(t.from))t.from.focus();break}}
-  if(!stack.length)document.body.style.overflow='';
+  if(!stack.length){document.body.style.overflow='';if(sheetHist&&!keepHist){sheetHist=false;ignorePop=true;try{history.back()}catch(e){ignorePop=false}}}
 }
 document.addEventListener('keydown',e=>{
   if(!stack.length){
@@ -1160,7 +1181,7 @@ function thumbs(){
 function fieldErr(id,msg){const f=$(id);f.setAttribute('aria-invalid','true');$('f-err').textContent=msg;$('f-err').hidden=false;f.focus();return false}
 function openForm(id){
   const d=id?data.find(x=>x.id===id):null;editId=d?d.id:null;
-  hide(true);
+  hide(true,true);
   draft={rating:d?.rating||0,photos:(d?photosOf(d):[]).slice()};
   $('form').reset();$('f-err').hidden=true;$('f-phmsg').textContent='';$('form').querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));
   $('ftitle').textContent=d?'Editar cumbre':'Nueva cumbre';$('f-save').textContent=d?'Guardar cambios':'Guardar cumbre';
@@ -1336,6 +1357,7 @@ document.addEventListener('click',async e=>{
   const t=e.target;
   if(t.closest('[data-new]'))return openForm(null);
   if(t.closest('[data-data]'))return openData();
+  const la=t.closest('a[data-close][href^="#"]');if(la){e.preventDefault();if(sheetHist)pendingHash=la.getAttribute('href').slice(1);hide(true);if(!sheetHist&&!ignorePop&&pendingHash===null)location.hash=la.getAttribute('href').slice(1);return}
   if(t.closest('[data-close]')||t.classList.contains('veil'))return tryClose();
   if(t.closest('#lb img'))return hide();
   const lb=t.closest('[data-lb]');if(lb){$('lb').innerHTML=`<button class="x" type="button" data-close aria-label="Cerrar">×</button><img src="${esc(PH.get(lb.dataset.lb)||'')}" alt="">`;return show('lbVeil')}
@@ -1362,6 +1384,12 @@ $('undo').addEventListener('click',async()=>{if(lastDeleted){data.splice(Math.mi
 $('q').addEventListener('input',timeline);$('sort').addEventListener('change',()=>{timeline();saveUi()});
 $('goalN').addEventListener('change',async()=>{const v=Math.round(+$('goalN').value);if(v>0&&v<366){settings.goal=v;await save()}goals()});
 window.addEventListener('hashchange',go);
+window.addEventListener('popstate',()=>{
+  if(ignorePop){ignorePop=false;if(pendingHash){const h=pendingHash;pendingHash=null;location.hash=h}return}
+  if(stack.length){sheetHist=false;if(stack.some(x=>x.v==='formVeil')&&!$('f-discard').hidden){hide(true,true);return}
+    const top=stack[stack.length-1];if(top.v==='formVeil'&&formState()!==formSnap){try{history.pushState({dcSheet:1},'');sheetHist=true}catch(e){}$('f-discard').hidden=false;$('f-keep').focus();return}
+    hide(true,true)}
+});
 const skyObs=new ResizeObserver(()=>sky());skyObs.observe($('fig'));
 
 
@@ -1414,18 +1442,31 @@ $('year').textContent=new Date().getFullYear();
 
 /* ---------- app instalable ---------- */
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
 let installEv=null;
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function installUI(){
   const sec=$('installSec');
-  if(standalone){sec.hidden=true;return}
+  if(standalone||inFrame){sec.hidden=true;return}
   if(installEv){sec.hidden=false;$('installTxt').textContent='Instálala para abrirla desde un icono, a pantalla completa y sin conexión.';$('installBtn').hidden=false;return}
   if(isIOS){sec.hidden=false;$('installBtn').hidden=true;$('installTxt').textContent='En Safari, pulsa el botón Compartir y elige "Añadir a pantalla de inicio". Así funciona sin conexión y a pantalla completa.';return}
   sec.hidden=true;
 }
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e;installUI()});
-window.addEventListener('appinstalled',()=>{installEv=null;installUI();toast('App instalada')});
-$('installBtn').addEventListener('click',async()=>{if(!installEv)return;installEv.prompt();try{await installEv.userChoice}catch(e){}installEv=null;installUI()});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e;installUI();banners()});
+window.addEventListener('appinstalled',()=>{installEv=null;installUI();banners();toast('App instalada')});
+async function doInstall(){if(!installEv)return;installEv.prompt();try{await installEv.userChoice}catch(e){}installEv=null;installUI();banners()}
+$('installBtn').addEventListener('click',doInstall);
+function installBanner(){
+  if(standalone||inFrame||ui.installHidden||!real().length)return '';
+  const mobile=matchMedia('(max-width: 900px)').matches||isIOS;
+  if(!mobile||!(installEv||isIOS))return '';
+  return `<div class="banner install"><p><b>Llévala en el móvil.</b> Instálala para abrirla desde un icono y usarla sin cobertura.</p><div class="acts">${installEv?'<button type="button" class="btn main" id="installNow">Instalar</button>':'<button type="button" class="btn main" id="installHow">Cómo instalarla</button>'}<button type="button" class="btn" id="installLater">Ahora no</button></div></div>`;
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('#installNow'))doInstall();
+  if(e.target.closest('#installHow'))openData();
+  if(e.target.closest('#installLater')){ui.installHidden=true;try{const u=JSON.parse(localStorage.getItem('dc-ui')||'{}');u.installHidden=true;localStorage.setItem('dc-ui',JSON.stringify(u))}catch(err){}banners()}
+});
 $('dataBtn').addEventListener('click',installUI);
 if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
 }
