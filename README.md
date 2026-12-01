@@ -4,7 +4,7 @@ App personal para apuntar las cumbres que subes: fotos, retos, techos de España
 
 - Funciona sin conexión y se puede instalar en el móvil (en iPhone: Compartir → Añadir a pantalla de inicio).
 - No usa cuentas ni servidores: los datos y las fotos se guardan solo en el dispositivo.
-- Sin cookies, sin analítica y sin peticiones a otros servidores: la tipografía Geist va incluida en la app.
+- Sin cookies, sin analítica y sin peticiones a otros servidores: las tipografías Archivo y DM Mono van incluidas en la app.
 - Para no perder nada, haz de vez en cuando una copia desde **Ajustes y datos**.
 - Importa tracks GPX: rellena distancia, desnivel y tiempo, y dibuja el recorrido y el perfil.
 - Imágenes para compartir: la ficha de cada cumbre y el resumen de tu año en la montaña.
@@ -12,7 +12,7 @@ App personal para apuntar las cumbres que subes: fotos, retos, techos de España
 
 Textos legales dentro de la app: [Privacidad y cookies](https://ignacioddv.github.io/diario-cumbres/#privacidad) · [Aviso legal](https://ignacioddv.github.io/diario-cumbres/#aviso-legal).
 
-La tipografía Geist se distribuye bajo la SIL Open Font License 1.1 (ver `fonts/OFL-Geist.txt`).
+Las tipografías Archivo y DM Mono se distribuyen bajo la SIL Open Font License 1.1 (ver `fonts/OFL-Archivo.txt` y `fonts/OFL-DM-Mono.txt`).
 
 Abrir la app: https://ignacioddv.github.io/diario-cumbres/
 
