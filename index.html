@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-ysbcCELla/qVuM9HEIkOCbMnohcsJvDtgA0XF+8M2LM=' 'sha256-ufOr6nRk2gXbV7wS96qIB/qiSv5I5LveBB+9E+YdKb4='; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-ysbcCELla/qVuM9HEIkOCbMnohcsJvDtgA0XF+8M2LM=' 'sha256-1yROL4897FBT7+W8zcAtMQjuSLIR1UIyfnU8cThq9U4='; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Tu diario personal de cumbres: fotos, retos y estadísticas, sin cuentas y sin conexión.">
@@ -440,6 +440,27 @@ input[list]::-webkit-calendar-picker-indicator{opacity:0;pointer-events:none}
 @media(max-width:760px){.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
 html[data-framed] body>*:not(#framed){display:none!important}
 #framed{max-width:520px;margin:15vh auto;padding:24px;text-align:center;font:16px/1.5 Geist,system-ui,sans-serif}
+
+.tinfo .tstats{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tstats span+span::before{content:" · "}
+@media(max-width:600px){.tstats .tm{display:none}}
+.gpx{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.gpx .btn{min-height:40px}
+.trk{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;align-items:stretch}
+.trk .route{background:var(--soft);border-radius:14px;aspect-ratio:1;display:block;width:100%;height:auto}
+.trk .prof{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:6px;min-width:0}
+.trk .prof svg{width:100%;height:100%;min-height:84px;display:block;background:var(--soft);border-radius:14px}
+.trk .prof p{margin:0;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.imgBody{padding:18px 22px 24px;display:grid;gap:14px}
+.imgPrev{display:grid;place-items:center;min-height:240px;background:var(--soft);border-radius:16px;overflow:hidden}
+.imgPrev img{display:block;width:100%;max-height:62dvh;object-fit:contain}
+.imgBody .actions{justify-content:flex-start}
+.imgBody .chips{margin:0}
+.yearCard{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;background:var(--pine);border-color:var(--pine);color:var(--on-pine,#fff)}
+.yearCard h3{margin:0 0 4px;color:inherit}
+.yearCard p{margin:0;opacity:.85}
+.yearCard .btn{background:var(--on-pine,#fff);color:var(--pine);border-color:transparent}
+@media(max-width:600px){.yearCard .btn{flex:1 1 auto}}
 </style>
 </head>
 <body>
@@ -516,6 +537,7 @@ html[data-framed] body>*:not(#framed){display:none!important}
       <div class="chips" id="yearChips"></div>
       <div class="empty" id="statsEmpty" hidden><h2>Aún no hay números</h2><p>Cuando apuntes tus cumbres verás aquí tus récords, tu calendario de salidas y tu desnivel por meses.</p><div class="actions"><button class="btn main" type="button" data-new>Añadir cumbre</button></div></div>
       <div class="panels" id="panels">
+        <div class="panel wide yearCard" id="yearCard" hidden></div>
         <div class="panel wide"><div class="big" id="bigStats"></div></div>
         <div class="panel wide"><h3>Récords personales <small id="recNote"></small></h3><div class="recs" id="recs"></div></div>
         <div class="panel wide"><h3 id="calTitle">Calendario</h3><div id="cal"></div></div>
@@ -534,7 +556,7 @@ html[data-framed] body>*:not(#framed){display:none!important}
     <article class="legal wrap">
       <p class="eyebrow">Legal</p>
       <h1 id="h-priv">Privacidad y cookies</h1>
-      <p class="mute">Última actualización: 29 de noviembre de 2026.</p>
+      <p class="mute">Última actualización: 1 de diciembre de 2026.</p>
 
       <div class="tldr">
         <p><b>En resumen:</b> Diario de cumbres no tiene cuentas ni servidor propio. Lo que apuntas (cumbres, fotos, notas, compañeros) se guarda solo en tu dispositivo, y nadie más puede verlo, tampoco el autor de la app. No hay cookies, ni publicidad, ni analítica, ni servicios de terceros.</p>
@@ -550,6 +572,8 @@ html[data-framed] body>*:not(#framed){display:none!important}
 
       <h2>Fotos y ubicación</h2>
       <p>Al añadir una foto, la app la reduce de tamaño y la guarda de nuevo. En ese proceso se eliminan sus metadatos, incluida la ubicación GPS que guardan muchos móviles.</p>
+      <p>Si importas un <b>track GPX</b>, la app lo lee en tu dispositivo y guarda una versión simplificada del recorrido (unos 400 puntos con su posición y su altitud) junto a esa cumbre. No se envía a ningún sitio, pero va dentro de las copias de seguridad: tenlo en cuenta si compartes una copia. Puedes quitarlo cuando quieras desde Editar.</p>
+      <p>Las <b>imágenes para compartir</b> (de una cumbre o del resumen del año) se dibujan en tu dispositivo. Solo llevan lo que ves en la vista previa: muestran el perfil de altitud, pero no el recorrido ni la ubicación.</p>
 
       <h2>Datos de otras personas</h2>
       <p>Si apuntas el nombre de tus compañeros, se queda solo en tu dispositivo. Ten en cuenta que aparecen en las copias de seguridad y en los resúmenes que copies, así que piensa antes de compartirlos.</p>
@@ -590,7 +614,7 @@ html[data-framed] body>*:not(#framed){display:none!important}
     <article class="legal wrap">
       <p class="eyebrow">Legal</p>
       <h1 id="h-aviso">Aviso legal</h1>
-      <p class="mute">Última actualización: 29 de noviembre de 2026.</p>
+      <p class="mute">Última actualización: 1 de diciembre de 2026.</p>
 
       <h2 id="contacto">Titular y contacto</h2>
       <p>Diario de cumbres es una app personal, gratuita y sin publicidad, desarrollada por el usuario de GitHub <b>Ignacioddv</b>. No supone ninguna actividad económica. Para cualquier consulta, escribe a través de <a href="https://github.com/Ignacioddv/diario-cumbres/issues" target="_blank" rel="noopener noreferrer">las incidencias del repositorio</a>.</p>
@@ -668,6 +692,9 @@ html[data-framed] body>*:not(#framed){display:none!important}
         <label>Distancia (km)<input class="f" id="f-dist" type="number" inputmode="decimal" min="0" max="300" step="0.1"></label>
         <label>Tiempo (h:mm)<input class="f" id="f-time" inputmode="numeric" placeholder="5:30" maxlength="5"></label>
       </div>
+      <div class="lbl"><span>Track GPX <span class="mute" style="font-weight:500">· rellena distancia, desnivel y tiempo</span></span>
+        <div class="gpx"><button type="button" class="btn" id="f-gpxBtn"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18c3 0 4-9 7-9s3 6 6 6 3-8 5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="f-gpxLbl">Importar track GPX</span></button><button type="button" class="btn" id="f-gpxRm" hidden>Quitar track</button><input type="file" id="f-gpxFile" accept=".gpx,application/gpx+xml,application/xml,text/xml" hidden></div>
+        <span class="small mute" id="f-gpxMsg" aria-live="polite"></span></div>
       <label>Compañeros<input class="f" id="f-who" maxlength="200" placeholder="Separados por comas"></label>
       <div class="whoChips" id="f-whoChips" aria-label="Compañeros frecuentes"></div>
       <div class="lbl"><span id="rateLbl">Valoración</span><div class="rate" id="f-rate" role="group" aria-labelledby="rateLbl"></div></div>
@@ -700,6 +727,19 @@ html[data-framed] body>*:not(#framed){display:none!important}
 
 <!-- Detalle -->
 <div class="veil" id="detVeil"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dtitle" id="det"></div></div>
+
+<!-- Imagen para compartir -->
+<div class="veil" id="imgVeil">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="imgTitle">
+    <div class="shead"><h2 id="imgTitle">Imagen para compartir</h2><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
+    <div class="imgBody">
+      <div class="chips" id="imgYears" hidden></div>
+      <div class="imgPrev" id="imgPrev" aria-live="polite"></div>
+      <div class="actions"><button type="button" class="btn main" id="imgShare" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Compartir…</button><button type="button" class="btn" id="imgSave">Descargar imagen</button></div>
+      <p class="small" id="imgMsg" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
 
 <!-- Foto a pantalla completa -->
 <div class="veil lbv" id="lbVeil"><div role="dialog" aria-modal="true" aria-label="Foto a pantalla completa" id="lb"></div></div>
@@ -805,6 +845,18 @@ function norm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/
 const ago=s=>{const n=Math.round((Date.parse(today())-Date.parse(s))/864e5);if(n<=0)return 'hoy';if(n===1)return 'ayer';if(n<31)return `hace ${n} días`;const m=Math.round(n/30.4);if(m<12)return m===1?'hace 1 mes':`hace ${m} meses`;const y=Math.floor(n/365.25);return y===1?'hace 1 año':`hace ${y} años`};
 const ord=n=>n+'.ª';
 function validDate(v){if(!/^\d{4}-\d{2}-\d{2}$/.test(v||''))return false;const t=new Date(v+'T00:00:00Z');return !isNaN(t)&&t.toISOString().slice(0,10)===v&&v>='1900-01-01'}
+const MAX_TRK=400;
+function cleanTrk(t){
+  if(!Array.isArray(t)||t.length<2)return null;
+  const out=[];
+  for(const p of t.slice(0,MAX_TRK)){
+    if(!Array.isArray(p)||p.length!==4)continue;
+    const la=Math.round(+p[0]),lo=Math.round(+p[1]),dd=Math.round(+p[3]),e=p[2]===null||p[2]===''?null:Math.round(+p[2]);
+    if(!Number.isFinite(la)||!Number.isFinite(lo)||!Number.isFinite(dd)||Math.abs(la)>9e6||Math.abs(lo)>18e6||dd<0||dd>4e4)continue;
+    out.push([la,lo,Number.isFinite(e)&&Math.abs(e)<1e4?e:null,dd]);
+  }
+  return out.length>=2?out:null;
+}
 function sanitize(list){
   const seen=new Set(),out=[];
   for(const e of Array.isArray(list)?list:[]){
@@ -815,12 +867,12 @@ function sanitize(list){
     out.push({...e,id,name,date,alt:Math.min(8849,Math.max(1,Math.round(+e.alt||1))),act:ACTS[e.act]?e.act:'hike',diff:DIFF[e.diff]?e.diff:'mid',
       gain:+e.gain>0?Math.round(+e.gain):'',dist:+e.dist>0?Math.round(+e.dist*10)/10:'',time:+e.time>0?Math.round(+e.time):'',
       zone:String(e.zone||'').slice(0,80),who:String(e.who||'').slice(0,200),notes:String(e.notes||'').slice(0,4000),
-      rating:Math.min(5,Math.max(0,Math.round(+e.rating||0))),photos:Array.isArray(e.photos)?e.photos.map(String).slice(0,MAX_PHOTOS):[]});
+      rating:Math.min(5,Math.max(0,Math.round(+e.rating||0))),photos:Array.isArray(e.photos)?e.photos.map(String).slice(0,MAX_PHOTOS):[],trk:cleanTrk(e.trk)});
   }
   return out;
 }
 let ui={};try{ui=JSON.parse(localStorage.getItem('dc-ui'))||{}}catch(e){}
-const saveUi=()=>{try{localStorage.setItem('dc-ui',JSON.stringify({sort:$('sort').value,act,statYear,installHidden:!!ui.installHidden}))}catch(e){}};
+const saveUi=()=>{try{localStorage.setItem('dc-ui',JSON.stringify({sort:$('sort').value,act,statYear,yrHidden:ui.yrHidden||null,installHidden:!!ui.installHidden}))}catch(e){}};
 
 /* ---------- almacenamiento: IndexedDB (datos + fotos como Blob) ---------- */
 function openDB(){return new Promise((res,rej)=>{try{const r=indexedDB.open('diario-cumbres',2);
@@ -950,7 +1002,7 @@ function sky(){
 }
 function card(d){
   const np=photosOf(d).length;
-  const st=[n0(d.alt)+' m',d.gain?'+'+n0(d.gain)+' m':'',d.time?fmtTime(d.time)+' h':''].filter(Boolean).join(' · ');
+  const st=[`<span>${n0(d.alt)} m</span>`,d.gain?`<span>+${n0(d.gain)} m</span>`:'',d.time?`<span class="tm">${fmtTime(d.time)} h</span>`:''].filter(Boolean).join('');
   return `<button class="card" type="button" data-open="${esc(d.id)}" aria-label="${esc(d.name)}, ${esc(fmtDate(d.date))}"><span class="thumb">${pic(d)}</span>
   <span class="kind"><i class="dot d-${esc(d.diff)}" title="${esc(DIFF[d.diff]||'')}"></i>${esc(ACTS[d.act]||'Montaña')}</span>${d.sample?'<span class="badge">Ejemplo</span>':''}${np>1?`<span class="badge">${camIcon}${np}</span>`:''}
   <span class="tinfo"><span class="tt">${esc(d.name)}</span><p>${esc(fmtDate(d.date))}${d.zone?' · '+esc(d.zone):''}</p><p class="tstats">${st}</p></span></button>`;
@@ -962,6 +1014,7 @@ function banners(){
   const r=real().length,last=settings.lastBackup||0,changed=(settings.lastChange||0)>last;
   if(!hideBackupBanner&&r>=3&&changed&&Date.now()-last>30*864e5)out.push(`<div class="banner"><p>${last?'Hace más de un mes que no haces':'Aún no has hecho'} una copia de seguridad de tu diario.</p><div class="acts"><button type="button" class="btn main" data-data>Hacer copia</button><button type="button" class="btn" id="laterBackup">Luego</button></div></div>`);
   if(typeof installBanner==='function'){const ib=installBanner();if(ib)out.unshift(ib)}
+  const yb=yearBanner();if(yb)out.push(yb);
   $('banners').innerHTML=out.join('');
 }
 function timeline(){
@@ -1124,7 +1177,7 @@ function stats(){
   const L=data.filter(d=>statYear==='all'||(d.date||'').startsWith(statYear));
   const gain=L.reduce((a,d)=>a+(+d.gain||0),0),dist=L.reduce((a,d)=>a+(+d.dist||0),0),time=L.reduce((a,d)=>a+(+d.time||0),0);
   $('bigStats').innerHTML=[[n0(L.length),L.length===1?'cumbre':'cumbres'],[n0(gain)+' m','desnivel'],[n0(Math.round(dist*10)/10)+' km','recorridos'],[n0(Math.round(time/60))+' h','en movimiento']].map(([b,s])=>`<div><b class="num">${b}</b><span>${s}</span></div>`).join('');
-  records(L);calendar();
+  records(L);calendar();yearCard(ys);
   $('monthsNote').textContent=statYear==='all'&&ys.length>1?'(todos los años sumados)':'';
   const m=Array(12).fill(0);L.forEach(d=>{const i=+(d.date||'').slice(5,7)-1;if(i>=0)m[i]+=(+d.gain||0)});
   const mx=Math.max(1,...m);
@@ -1198,10 +1251,11 @@ function openDetail(id){
   ${ph.length>1?`<button type="button" class="gnav p" data-gal="-1" aria-label="Foto anterior">‹</button><button type="button" class="gnav n" data-gal="1" aria-label="Foto siguiente">›</button><span class="gcount" id="gcount">1 / ${ph.length}</span>`:''}</div>
   <div class="dbody"><div class="dmeta"><span class="where">${esc(fmtDate(d.date))}${d.zone?' · '+esc(d.zone):''}</span><span class="tag pine">${peakIcon}${esc(ACTS[d.act]||'Montaña')}</span>${diffPill(d.diff)}${stars(d.rating)}${d.sample?'<span class="tag">Ejemplo</span>':''}${extra}</div>
   <dl class="dgrid"><div><dt>Altitud</dt><dd>${n0(d.alt)} m</dd></div><div><dt>Desnivel</dt><dd>${d.gain?'+'+n0(d.gain)+' m':'—'}</dd></div><div><dt>Distancia</dt><dd>${d.dist?n0(d.dist)+' km':'—'}</dd></div><div><dt>Tiempo</dt><dd>${d.time?fmtTime(d.time)+' h':'—'}</dd></div></dl>
+  ${trackBlock(d)}
   ${ppl.length?`<div class="people"><span>Con</span>${ppl.map(p=>`<span class="pp"><span class="av" aria-hidden="true">${esc(initials(p))}</span>${esc(p)}</span>`).join('')}</div>`:''}
   ${d.notes?`<p class="notes">${esc(d.notes)}</p>`:''}
   ${dnav(d)}
-  <div class="actions"><button class="btn" type="button" data-copy="${esc(d.id)}">Copiar resumen</button>${ph.length?`<button class="btn" type="button" data-cover-cur>Usar foto de portada</button>`:''}<button class="btn danger" type="button" data-del="${esc(d.id)}">Borrar</button><button class="btn main" type="button" data-edit="${esc(d.id)}">Editar</button></div></div>`;
+  <div class="actions"><button class="btn" type="button" data-img="${esc(d.id)}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Compartir imagen</button><button class="btn" type="button" data-copy="${esc(d.id)}">Copiar resumen</button>${ph.length?`<button class="btn" type="button" data-cover-cur>Usar foto de portada</button>`:''}<button class="btn danger" type="button" data-del="${esc(d.id)}">Borrar</button><button class="btn main" type="button" data-edit="${esc(d.id)}">Editar</button></div></div>`;
   show('detVeil');
   const g=$('gal');let tm;g.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>{const c=$('gcount');if(c)c.textContent=`${galIndex()+1} / ${ph.length}`},60)},{passive:true});
 }
@@ -1221,7 +1275,7 @@ function fieldErr(id,msg){const f=$(id);f.setAttribute('aria-invalid','true');$(
 function openForm(id){
   const d=id?data.find(x=>x.id===id):null;editId=d?d.id:null;
   hide(true,true);
-  draft={rating:d?.rating||0,photos:(d?photosOf(d):[]).slice()};
+  draft={rating:d?.rating||0,photos:(d?photosOf(d):[]).slice(),trk:d?.trk||null};
   $('form').reset();$('f-err').hidden=true;$('f-phmsg').textContent='';$('form').querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));
   $('ftitle').textContent=d?'Editar cumbre':'Nueva cumbre';$('f-save').textContent=d?'Guardar cambios':'Guardar cumbre';
   $('f-date').max=today();
@@ -1233,7 +1287,7 @@ function openForm(id){
   if(!d&&ACTS[settings.lastAct]){const la=document.querySelector(`#f-actOpts input[value="${settings.lastAct}"]`);if(la)la.checked=true}
   $('f-hint').hidden=true;$('f-discard').hidden=true;dupOk=false;
   $('peaks').innerHTML=[...new Map(data.map(x=>[norm(x.name),x.name])).values()].concat(TECHOS.map(t=>t[1])).filter((v,i,a)=>a.indexOf(v)===i).map(n=>`<option value="${esc(n)}">`).join('');
-  setRate(draft.rating);thumbs();whoChips();formSnap=formState();show('formVeil');
+  setRate(draft.rating);thumbs();whoChips();gpxUI('');formSnap=formState();show('formVeil');
 }
 let dupOk=false,formSnap='';
 function formState(){return JSON.stringify([...$('form').querySelectorAll('input:not([type=file]),textarea')].map(x=>x.type==='radio'?x.checked:x.value).concat([draft.rating,(draft.photos||[]).join()]))}
@@ -1299,7 +1353,7 @@ $('form').addEventListener('submit',async e=>{
   if(tv&&(!tm||+(tm[2]||0)>59))return fieldErr('f-time','Escribe el tiempo como 5:30.');
   const rec={name,alt,date,zone:$('f-zone').value.trim(),act:document.querySelector('#f-actOpts input:checked')?.value||'hike',diff:document.querySelector('#f-diff input:checked')?.value||'mid',
     gain:gain?Math.round(+gain):'',dist:dist?Math.round(+dist*10)/10:'',time:tm?(+tm[1])*60+(+(tm[2]||0)):'',
-    who:people($('f-who').value).join(', '),rating:draft.rating||0,notes:$('f-notes').value.trim(),photos:(draft.photos||[]).slice()};
+    who:people($('f-who').value).join(', '),rating:draft.rating||0,notes:$('f-notes').value.trim(),photos:(draft.photos||[]).slice(),trk:draft.trk||null};
   if(!editId&&!dupOk&&data.some(d=>!d.sample&&norm(d.name)===norm(name)&&d.date===date)){dupOk=true;$('f-err').textContent=`Ya tienes ${name} apuntado ese mismo día. Pulsa Guardar otra vez si quieres apuntarlo igualmente.`;$('f-err').hidden=false;return}
   const before=data.some(d=>d.sample)?new Set():achievements(),maxAlt=Math.max(0,...real().filter(d=>d.id!==editId).map(d=>+d.alt||0)),maxGain=Math.max(0,...real().filter(d=>d.id!==editId).map(d=>+d.gain||0)),hadReal=real().filter(d=>d.id!==editId).length>0;
   settings.lastAct=rec.act;const wasEdit=!!editId;
@@ -1356,7 +1410,7 @@ async function exportData(){
   }catch(err){$('exportMsg').textContent='No se pudo crear la copia.'}
   btn.disabled=false;
 }
-function cleanEntry(d,i){const t=+d.time;return{id:String(d.id||'i'+uid()+i).slice(0,60),name:String(d.name).trim().slice(0,120),alt:Math.min(8849,Math.max(1,Math.round(+d.alt||1))),date:String(d.date).slice(0,10),zone:String(d.zone||'').slice(0,80),act:ACTS[d.act]?d.act:'hike',diff:DIFF[d.diff]?d.diff:'mid',gain:+d.gain>0?Math.min(9000,Math.round(+d.gain)):'',dist:+d.dist>0?Math.min(300,Math.round(+d.dist*10)/10):'',time:t>0?Math.min(6000,Math.round(t)):'',who:String(d.who||'').slice(0,200),rating:Math.min(5,Math.max(0,Math.round(+d.rating||0))),notes:String(d.notes||'').slice(0,4000),photos:Array.isArray(d.photos)?d.photos.map(String).slice(0,MAX_PHOTOS):[],legacyPhoto:okImg(d.photo)?d.photo:null}}
+function cleanEntry(d,i){const t=+d.time;return{id:String(d.id||'i'+uid()+i).slice(0,60),name:String(d.name).trim().slice(0,120),alt:Math.min(8849,Math.max(1,Math.round(+d.alt||1))),date:String(d.date).slice(0,10),zone:String(d.zone||'').slice(0,80),act:ACTS[d.act]?d.act:'hike',diff:DIFF[d.diff]?d.diff:'mid',gain:+d.gain>0?Math.min(9000,Math.round(+d.gain)):'',dist:+d.dist>0?Math.min(300,Math.round(+d.dist*10)/10):'',time:t>0?Math.min(6000,Math.round(t)):'',who:String(d.who||'').slice(0,200),rating:Math.min(5,Math.max(0,Math.round(+d.rating||0))),notes:String(d.notes||'').slice(0,4000),photos:Array.isArray(d.photos)?d.photos.map(String).slice(0,MAX_PHOTOS):[],trk:cleanTrk(d.trk),legacyPhoto:okImg(d.photo)?d.photo:null}}
 $('importFile').addEventListener('change',async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;const box=$('importBox');box.hidden=false;
   if(f.size>MAX_IMPORT){box.innerHTML='<p class="small" style="color:var(--danger)">El archivo es demasiado grande para ser una copia del diario.</p>';return}
@@ -1393,6 +1447,225 @@ $('wipeBtn').addEventListener('click',async()=>{
   await save();hide(true);render();toast('Diario borrado');
 });
 
+/* ---------- tracks GPX ---------- */
+const MAX_GPX=40*1024*1024,MAX_GPX_PTS=300000;
+function parseGPX(txt){
+  const doc=new DOMParser().parseFromString(txt,'application/xml');
+  if(doc.getElementsByTagName('parsererror').length)throw new Error('xml');
+  let nodes=doc.getElementsByTagNameNS('*','trkpt');if(!nodes.length)nodes=doc.getElementsByTagNameNS('*','rtept');
+  const P=[];
+  for(let i=0;i<nodes.length&&P.length<MAX_GPX_PTS;i++){
+    const n=nodes[i],la=parseFloat(n.getAttribute('lat')),lo=parseFloat(n.getAttribute('lon'));
+    if(!Number.isFinite(la)||!Number.isFinite(lo)||Math.abs(la)>90||Math.abs(lo)>180)continue;
+    let e=null,t=null;
+    for(const c of n.children){const k=c.localName;if(k==='ele'){const v=parseFloat(c.textContent);if(Number.isFinite(v)&&v>-500&&v<9000)e=v}else if(k==='time'){const v=Date.parse(c.textContent);if(Number.isFinite(v))t=v}}
+    P.push([la,lo,e,t]);
+  }
+  if(P.length<2)throw new Error('pocos puntos');
+  const R=6371.0088,rad=Math.PI/180,D=[0];
+  for(let i=1;i<P.length;i++){const [a1,o1]=P[i-1],[a2,o2]=P[i];const da=(a2-a1)*rad,dl=(o2-o1)*rad;
+    const h=Math.sin(da/2)**2+Math.cos(a1*rad)*Math.cos(a2*rad)*Math.sin(dl/2)**2;D.push(D[i-1]+2*R*Math.asin(Math.min(1,Math.sqrt(h))))}
+  const dist=D[D.length-1];
+  // altitudes: rellenar huecos, suavizar y sumar subidas con un umbral para no contar el ruido del GPS
+  const hasE=P.some(p=>p[2]!==null);let E=null,gain=null,maxE=0;
+  if(hasE){let last=P.find(p=>p[2]!==null)[2];E=P.map(p=>p[2]!==null?(last=p[2]):last);
+    const S=E.map((_,i)=>{let s=0,n=0;for(let k=Math.max(0,i-2);k<=Math.min(E.length-1,i+2);k++){s+=E[k];n++}return s/n});
+    let g=0,ref=S[0];for(const v of S){if(v>ref+4){g+=v-ref;ref=v}else if(v<ref)ref=v}
+    gain=Math.round(g);maxE=Math.max(...E)}
+  const T=P.map(p=>p[3]).filter(t=>t!==null);
+  const mins=T.length>1?Math.round((Math.max(...T)-Math.min(...T))/6e4):0;
+  let date='';if(T.length){const f=new Date(Math.min(...T));date=`${f.getFullYear()}-${String(f.getMonth()+1).padStart(2,'0')}-${String(f.getDate()).padStart(2,'0')}`}
+  const n=Math.min(MAX_TRK,P.length),trk=[];
+  for(let k=0;k<n;k++){const target=dist*k/(n-1);let i=0,lo=0,hi=D.length-1;while(lo<=hi){const m=(lo+hi)>>1;if(D[m]<target){lo=m+1}else{i=m;hi=m-1}}
+    if(k===n-1)i=P.length-1;const p=P[i];trk.push([Math.round(p[0]*1e5),Math.round(p[1]*1e5),E?Math.round(E[i]):null,Math.round(D[i]*100)])}
+  return {trk:cleanTrk(trk),dist,gain,mins:mins>0&&mins<6000?mins:0,maxE,date};
+}
+function gpxUI(msg){
+  const has=!!(draft&&draft.trk);
+  $('f-gpxLbl').textContent=has?'Cambiar track':'Importar track GPX';$('f-gpxRm').hidden=!has;
+  $('f-gpxMsg').textContent=msg!==undefined&&msg!==''?msg:has?`Track guardado con ${draft.trk.length} puntos.`:'';
+}
+function trkGeom(t,W,H,pad){
+  const lat0=t.reduce((a,p)=>a+p[0],0)/t.length/1e5,k=Math.cos(lat0*Math.PI/180);
+  const X=t.map(p=>p[1]*k),Y=t.map(p=>-p[0]);
+  const x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y);
+  const s=Math.min((W-2*pad)/Math.max(1e-9,x1-x0),(H-2*pad)/Math.max(1e-9,y1-y0));
+  const ox=(W-(x1-x0)*s)/2,oy=(H-(y1-y0)*s)/2;
+  return t.map((p,i)=>[ox+(X[i]-x0)*s,oy+(Y[i]-y0)*s]);
+}
+function profGeom(t,W,H,top){
+  const pts=t.filter(p=>p[2]!==null);if(pts.length<2)return null;
+  const d1=pts[pts.length-1][3]||1,es=pts.map(p=>p[2]),e0=Math.min(...es),e1=Math.max(...es),span=Math.max(40,e1-e0);
+  return {pts:pts.map(p=>[p[3]/d1*W,top+(H-top)-((p[2]-e0)/span)*(H-top)]),e0,e1};
+}
+function trackBlock(d){
+  const t=d.trk;if(!t||t.length<2)return '';
+  const g=trkGeom(t,100,100,10),line=g.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
+  let hi=0;t.forEach((p,i)=>{if(p[2]!==null&&(t[hi][2]===null||p[2]>t[hi][2]))hi=i});
+  const pr=profGeom(t,300,100,12),km=t[t.length-1][3]/100;
+  const prof=pr?`<svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100 L${pr.pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L')} L300 100Z" fill="var(--pine-soft)"/><path d="M${pr.pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L')}" fill="none" stroke="var(--pine)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`:'<svg viewBox="0 0 300 100" aria-hidden="true"></svg>';
+  return `<div class="trk" role="img" aria-label="Track de ${esc(d.name)}: ${n0(Math.round(km*10)/10)} km${pr?`, entre ${n0(Math.round(pr.e0))} y ${n0(Math.round(pr.e1))} m de altitud`:''}">
+  <svg class="route" viewBox="0 0 100 100" aria-hidden="true"><path d="M${line}" fill="none" stroke="var(--acc)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><circle cx="${g[0][0].toFixed(1)}" cy="${g[0][1].toFixed(1)}" r="4" fill="var(--pine)" stroke="var(--card)" stroke-width="1.5"/>${t[hi][2]!==null?`<path d="M${g[hi][0].toFixed(1)} ${g[hi][1].toFixed(1)} v-11 l7 3 -7 3" fill="var(--acc)" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round"/>`:''}</svg>
+  <div class="prof">${prof}<p>${pr?`Perfil · ${n0(Math.round(pr.e0))}–${n0(Math.round(pr.e1))} m · `:''}${n0(Math.round(km*10)/10)} km de track</p></div></div>`;
+}
+
+/* ---------- imágenes para compartir (se dibujan en el móvil) ---------- */
+const MONTHS_F=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+let imgCur=null,imgSeq=0;
+const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
+const svgSrc=s=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" '));
+async function picImg(d){
+  const p=photosOf(d)[0];
+  try{return await loadImg(p?PH.get(p):svgSrc(art(d)))}catch(e){try{return await loadImg(svgSrc(art(d)))}catch(e2){return null}}
+}
+function rr(x,X,Y,W,H,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath()}
+function coverDraw(x,im,X,Y,W,H){const s=Math.max(W/im.width,H/im.height),w=im.width*s,h=im.height*s;x.save();x.beginPath();x.rect(X,Y,W,H);x.clip();x.drawImage(im,X+(W-w)/2,Y+(H-h)/2,w,h);x.restore()}
+function font(x,w,s){x.font=`${w} ${s}px Geist, system-ui, sans-serif`}
+function spacing(x,v){if('letterSpacing' in x)x.letterSpacing=v}
+function fitLines(x,text,maxW,size,min,w,maxLines){
+  for(let s=size;s>=min;s-=4){font(x,w,s);const words=String(text).split(/\s+/),lines=[];let cur='';
+    for(const wd of words){const t=cur?cur+' '+wd:wd;if(x.measureText(t).width<=maxW||!cur)cur=t;else{lines.push(cur);cur=wd}}
+    if(cur)lines.push(cur);
+    if(lines.length<=maxLines&&lines.every(l=>x.measureText(l).width<=maxW))return {lines,size:s}}
+  font(x,w,min);let t=String(text);while(t.length>1&&x.measureText(t+'…').width>maxW)t=t.slice(0,-1);return {lines:[t.length<String(text).length?t+'…':t],size:min};
+}
+function ellip(x,t,maxW){t=String(t);if(x.measureText(t).width<=maxW)return t;while(t.length>1&&x.measureText(t+'…').width>maxW)t=t.slice(0,-1);return t+'…'}
+function brand(x,X,Y,s,col){
+  x.save();x.translate(X,Y);x.scale(s/32,s/32);
+  x.fillStyle=col||'#fff';x.fill(new Path2D('M2 27 L13 9 L18 17 L21 13 L30 27 Z'));
+  x.fillStyle='#cfe0d9';x.fill(new Path2D('M13 9 L10.5 13 L13 12 L15.2 12.6 Z'));
+  x.fillStyle='#d9622b';x.strokeStyle='#d9622b';x.lineWidth=.8;x.lineJoin='round';const f=new Path2D('M13 9 V4 L17.5 5.5 L13 7');x.fill(f);x.stroke(f);
+  x.restore();
+  font(x,700,s*.7);x.fillStyle=col||'#fff';x.textBaseline='middle';x.fillText('Diario de cumbres',X+s*1.25,Y+s*.55);x.textBaseline='alphabetic';
+}
+function profilePath(x,t,X,Y,W,H){
+  const pr=profGeom(t,W,H,0);if(!pr)return false;
+  x.beginPath();x.moveTo(X,Y+H);pr.pts.forEach(p=>x.lineTo(X+p[0],Y+p[1]));x.lineTo(X+W,Y+H);x.closePath();
+  x.fillStyle='rgba(255,255,255,.16)';x.fill();
+  x.beginPath();pr.pts.forEach((p,i)=>i?x.lineTo(X+p[0],Y+p[1]):x.moveTo(X+p[0],Y+p[1]));x.strokeStyle='rgba(255,255,255,.92)';x.lineWidth=4;x.lineJoin='round';x.stroke();
+  return true;
+}
+async function fontsReady(){try{await Promise.all(['800 100px Geist','700 40px Geist','500 30px Geist'].map(f=>document.fonts.load(f)))}catch(e){}}
+const toJpg=c=>new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('blob')),'image/jpeg',.9));
+const slug=s=>deacc(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'cumbre';
+
+async function peakImage(d){
+  await fontsReady();
+  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const im=await picImg(d);
+  if(im)coverDraw(x,im,0,0,W,H);else{const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2f5d50');g.addColorStop(1,'#1c2321');x.fillStyle=g;x.fillRect(0,0,W,H)}
+  let g=x.createLinearGradient(0,0,0,260);g.addColorStop(0,'rgba(8,14,12,.55)');g.addColorStop(1,'rgba(8,14,12,0)');x.fillStyle=g;x.fillRect(0,0,W,260);
+  const M=72,stats=[['Desnivel',d.gain?'+'+n0(d.gain)+' m':''],['Distancia',d.dist?n0(d.dist)+' km':''],['Tiempo',d.time?fmtTime(d.time)+' h':'']].filter(s=>s[1]);
+  const hasProf=!!(d.trk&&profGeom(d.trk,10,10,0));
+  let y=H-64;                                   // pie
+  const statTop=stats.length?y-150:y;           // fila de datos
+  const profTop=hasProf?statTop-150:statTop;    // perfil
+  const metaY=profTop-44;                       // altitud y fecha
+  font(x,800,104);const nm=fitLines(x,d.name,W-2*M,104,64,800,2);
+  const nameLast=metaY-74,nameFirst=nameLast-(nm.lines.length-1)*nm.size*1.02;
+  const tch=techosOf(d);const tagY=nameFirst-nm.size-28;
+  const top=(tch.length?tagY-60:nameFirst-nm.size)-220;
+  g=x.createLinearGradient(0,Math.max(0,top),0,H);g.addColorStop(0,'rgba(8,14,12,0)');g.addColorStop(.35,'rgba(8,14,12,.55)');g.addColorStop(1,'rgba(8,14,12,.9)');x.fillStyle=g;x.fillRect(0,Math.max(0,top),W,H);
+  brand(x,M,58,52);
+  x.fillStyle='#fff';
+  if(tch.length){font(x,700,30);const tt=ellip(x,'Techo de '+tch.join(' y '),W-2*M-48),tw=x.measureText(tt).width+48;x.fillStyle='#d9622b';rr(x,M,tagY-46,tw,60,30);x.fill();x.fillStyle='#fff';x.fillText(tt,M+24,tagY-5)}
+  font(x,800,nm.size);spacing(x,'-2px');x.fillStyle='#fff';nm.lines.forEach((l,i)=>x.fillText(l,M,nameFirst+i*nm.size*1.02));spacing(x,'0px');
+  font(x,800,60);x.fillStyle='#ffd9a3';const altT=n0(d.alt)+' m';x.fillText(altT,M,metaY);const aw=x.measureText(altT).width;
+  font(x,500,32);x.fillStyle='rgba(255,255,255,.88)';x.fillText(ellip(x,'  ·  '+[fmtDate(d.date),d.zone].filter(Boolean).join(' · '),W-2*M-aw),M+aw,metaY);
+  if(hasProf)profilePath(x,d.trk,M,profTop+8,W-2*M,112);
+  if(stats.length){const cw=(W-2*M)/3;stats.forEach(([l,v],i)=>{const X=M+i*cw;font(x,700,24);spacing(x,'3px');x.fillStyle='rgba(255,217,163,.95)';x.fillText(l.toUpperCase(),X,statTop+42);spacing(x,'0px');font(x,700,52);x.fillStyle='#fff';x.fillText(ellip(x,v,cw-16),X,statTop+104)});
+    x.fillStyle='rgba(255,255,255,.22)';x.fillRect(M,statTop-4,W-2*M,2)}
+  font(x,500,26);x.fillStyle='rgba(255,255,255,.72)';x.fillText(ellip(x,APP_URL.replace(/^https:\/\//,'').replace(/\/$/,''),W-2*M),M,y+10);
+  return {blob:await toJpg(c),name:`${slug(d.name)}-${d.date}.jpg`,title:`${d.name} · ${n0(d.alt)} m`};
+}
+
+function yearList(){return [...new Set(real().map(d=>(d.date||'').slice(0,4)).filter(Boolean))].sort().reverse()}
+function yearStats(y){
+  const L=real().filter(d=>(d.date||'').startsWith(y));
+  const gain=L.reduce((a,d)=>a+(+d.gain||0),0),dist=L.reduce((a,d)=>a+(+d.dist||0),0),mins=L.reduce((a,d)=>a+(+d.time||0),0);
+  const days=new Set(L.map(d=>d.date)).size,peaks=new Set(L.map(d=>norm(d.name))).size;
+  const hi=L.slice().sort((a,b)=>(+b.alt||0)-(+a.alt||0)||(a.date||'').localeCompare(b.date||''))[0];
+  const m=Array(12).fill(0),mc=Array(12).fill(0);L.forEach(d=>{const i=+(d.date||'').slice(5,7)-1;if(i>=0){m[i]+=(+d.gain||0);mc[i]++}});
+  const useGain=m.some(v=>v>0),mv=useGain?m:mc,best=mv.indexOf(Math.max(...mv));
+  const tch=new Set();L.forEach(d=>techosOf(d).forEach(t=>tch.add(t)));
+  const w={},disp={};L.forEach(d=>people(d.who).forEach(p=>{const k=p.toLowerCase();w[k]=(w[k]||0)+1;disp[k]=disp[k]||p}));
+  const buddy=Object.entries(w).sort((a,b)=>b[1]-a[1])[0];
+  return {y,L,n:L.length,gain,dist,mins,days,peaks,hi,mv,useGain,best,tch:tch.size,buddy:buddy?[disp[buddy[0]],buddy[1]]:null};
+}
+function ridges(x,W,H,top){
+  const k=W/1920,h=H-top;
+  [['M0 300V190l180-90 140 60 220-130 190 120 160-70 230 110 180-80 200 90 170-60 250 120v50z',.18],['M0 300v-60l260-50 220 40 300-70 260 60 280-40 300 50 300-30v100z',.22]].forEach(([p,a])=>{
+    x.save();x.translate(0,top);x.scale(k,h/300);x.fillStyle=`rgba(0,0,0,${a})`;x.fill(new Path2D(p));x.restore()});
+}
+async function yearImage(y){
+  await fontsReady();
+  const S=yearStats(y),W=1080,H=1920,M=80,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  let g=x.createLinearGradient(0,0,W*.35,H);g.addColorStop(0,'#2f5d50');g.addColorStop(.75,'#1c2321');g.addColorStop(1,'#161c1a');x.fillStyle=g;x.fillRect(0,0,W,H);
+  g=x.createRadialGradient(W*.85,H*.06,0,W*.85,H*.06,W*.9);g.addColorStop(0,'rgba(74,107,120,.75)');g.addColorStop(1,'rgba(74,107,120,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  ridges(x,W,H,H-420);
+  brand(x,M,84,56);
+  font(x,700,30);spacing(x,'6px');x.fillStyle='#ffd9a3';x.fillRect(M,262,44,4);x.fillText(`MI ${y} EN LA MONTAÑA`,M+64,276);spacing(x,'0px');
+  font(x,800,250);spacing(x,'-8px');x.fillStyle='#fff';const nT=n0(S.n);x.fillText(nT,M-8,540);const nw=x.measureText(nT).width;spacing(x,'0px');
+  font(x,700,60);x.fillStyle='#ffd9a3';x.fillText(S.n===1?'cumbre':'cumbres',M+nw+24,540);
+  const cand=[[S.gain>0,'+'+n0(S.gain)+' m','de desnivel'],[S.dist>0,n0(Math.round(S.dist))+' km','recorridos'],[S.mins>0,n0(Math.round(S.mins/60))+' h','en ruta'],[true,n0(S.days),S.days===1?'día en la montaña':'días en la montaña'],[true,n0(S.peaks),S.peaks===1?'pico distinto':'picos distintos']].filter(c=>c[0]).slice(0,4);
+  const cw=(W-2*M)/2;cand.forEach(([_,v,l],i)=>{const X=M+(i%2)*cw,Y=620+Math.floor(i/2)*170;x.fillStyle='rgba(255,255,255,.2)';x.fillRect(X,Y,cw-28,2);font(x,800,70);spacing(x,'-2px');x.fillStyle='#fff';x.fillText(ellip(x,v,cw-36),X,Y+86);spacing(x,'0px');font(x,500,30);x.fillStyle='rgba(255,255,255,.78)';x.fillText(l,X,Y+130)});
+  // cumbre más alta
+  let Y=990;
+  if(S.hi){x.fillStyle='rgba(255,255,255,.09)';rr(x,M,Y,W-2*M,230,32);x.fill();
+    const im=await picImg(S.hi);if(im){x.save();rr(x,M+24,Y+24,182,182,22);x.clip();coverDraw(x,im,M+24,Y+24,182,182);x.restore()}
+    const TX=M+240,TW=W-M-24-TX;font(x,700,24);spacing(x,'3px');x.fillStyle='#ffd9a3';x.fillText('CUMBRE MÁS ALTA',TX,Y+66);spacing(x,'0px');
+    font(x,800,54);x.fillStyle='#fff';x.fillText(ellip(x,S.hi.name,TW),TX,Y+132);
+    font(x,500,30);x.fillStyle='rgba(255,255,255,.82)';x.fillText(ellip(x,`${n0(S.hi.alt)} m · ${fmtDate(S.hi.date)}`,TW),TX,Y+180)}
+  // meses
+  Y=1300;font(x,700,24);spacing(x,'3px');x.fillStyle='#ffd9a3';x.fillText(S.useGain?'DESNIVEL POR MES':'CUMBRES POR MES',M,Y);spacing(x,'0px');
+  const mx=Math.max(1,...S.mv),bw=(W-2*M)/12,BH=170,base=Y+40+BH;
+  S.mv.forEach((v,i)=>{const h=v?Math.max(8,v/mx*BH):4,X=M+i*bw+8;x.fillStyle=v&&i===S.best?'#d9622b':v?'rgba(255,255,255,.55)':'rgba(255,255,255,.14)';rr(x,X,base-h,bw-16,h,Math.min(10,(bw-16)/2));x.fill();
+    font(x,600,24);x.fillStyle='rgba(255,255,255,.7)';x.textAlign='center';x.fillText(MONTHS[i],X+(bw-16)/2,base+38);x.textAlign='left'});
+  // frases
+  const facts=[];
+  if(S.mv[S.best]>0)facts.push(`Mes más fuerte: ${MONTHS_F[S.best]}${S.useGain?` (+${n0(S.mv[S.best])} m)`:''}`);
+  if(S.tch)facts.push(`${S.tch} ${S.tch===1?'techo':'techos'} de España este año`);
+  if(S.buddy)facts.push(`Más veces con ${S.buddy[0]} (${S.buddy[1]})`);
+  Y=base+120;font(x,600,34);facts.slice(0,3).forEach((f,i)=>{x.fillStyle='#d9622b';x.beginPath();x.arc(M+9,Y+i*58-11,7,0,7);x.fill();x.fillStyle='#fff';x.fillText(ellip(x,f,W-2*M-36),M+32,Y+i*58)});
+  font(x,500,28);x.fillStyle='rgba(255,255,255,.75)';x.fillText(APP_URL.replace(/^https:\/\//,'').replace(/\/$/,''),M,H-84);
+  return {blob:await toJpg(c),name:`mi-${y}-en-la-montana.jpg`,title:`Mi ${y} en la montaña`};
+}
+
+async function openImg(kind,arg,keep){
+  const seq=++imgSeq;
+  if(!keep){$('imgMsg').textContent='';$('imgShare').hidden=true}
+  if(kind==='year'){
+    const ys=yearList();$('imgTitle').textContent=`Tu ${arg} en la montaña`;
+    $('imgYears').hidden=ys.length<2;$('imgYears').innerHTML=ys.length>1?ys.map(y=>`<button type="button" class="chip" data-iy="${esc(y)}" aria-pressed="${y===arg}">${esc(y)}</button>`).join(''):'';
+  }else{$('imgTitle').textContent='Imagen para compartir';$('imgYears').hidden=true;$('imgYears').innerHTML=''}
+  $('imgPrev').innerHTML='<p class="small mute">Preparando la imagen…</p>';
+  if(!$('imgVeil').classList.contains('on'))show('imgVeil');
+  try{
+    let r;
+    if(kind==='year')r=await yearImage(arg);
+    else{const d=data.find(x=>x.id===arg);if(!d)throw new Error('no');r=await peakImage(d)}
+    if(seq!==imgSeq)return;
+    if(imgCur&&imgCur.url)URL.revokeObjectURL(imgCur.url);
+    imgCur={...r,url:URL.createObjectURL(r.blob)};
+    $('imgPrev').innerHTML=`<img src="${esc(imgCur.url)}" alt="${esc(r.title)}">`;
+    let can=false;try{can=!!(navigator.canShare&&!framedView&&navigator.canShare({files:[new File([r.blob],r.name,{type:r.blob.type})]}))}catch(e){}
+    $('imgShare').hidden=!can;
+  }catch(err){if(seq===imgSeq)$('imgPrev').innerHTML='<p class="small">No se pudo preparar la imagen en este navegador.</p>'}
+}
+function yearOfBanner(){const t=new Date(),m=t.getMonth();return m===11?String(t.getFullYear()):m===0?String(t.getFullYear()-1):null}
+function yearBanner(){
+  const y=yearOfBanner();if(!y||ui.yrHidden===y||data.some(d=>d.sample))return '';
+  const n=real().filter(d=>(d.date||'').startsWith(y)).length;if(!n)return '';
+  return `<div class="banner"><p>Ya está tu resumen de ${esc(y)}: ${n0(n)} ${n===1?'cumbre':'cumbres'} en una imagen para compartir.</p><div class="acts"><button type="button" class="btn main" data-yr="${esc(y)}">Ver mi ${esc(y)}</button><button type="button" class="btn" id="yrLater">Luego</button></div></div>`;
+}
+function yearCard(ys){
+  const el=$('yearCard');const own=yearList();
+  const y=statYear!=='all'&&own.includes(statYear)?statYear:own.includes(nowY)?nowY:own[0];
+  if(!y){el.hidden=true;return}
+  const n=real().filter(d=>(d.date||'').startsWith(y)).length;
+  el.hidden=false;el.innerHTML=`<div><h3>Tu ${esc(y)} en la montaña</h3><p>${n0(n)} ${n===1?'cumbre':'cumbres'} resumidas en una imagen para compartir.</p></div><button type="button" class="btn" data-yr="${esc(y)}">Ver resumen</button>`;
+}
+
 /* ---------- eventos ---------- */
 document.addEventListener('click',async e=>{
   const t=e.target;
@@ -1407,6 +1680,10 @@ document.addEventListener('click',async e=>{
   if(t.closest('[data-cover-cur]')){const d=data.find(x=>x.id===galId);const p=d&&photosOf(d)[galIndex()];if(p)return setCover(p);return}
   const pk=t.closest('[data-pick]');if(pk){const v=pk.dataset.pick;if(v==='upload')return $('coverFile').click();return setCover(v)}
   const im=t.closest('[data-imp]');if(im)return doImport(im.dataset.imp);
+  const si=t.closest('[data-img]');if(si)return openImg('peak',si.dataset.img);
+  const yr=t.closest('[data-yr]');if(yr)return openImg('year',yr.dataset.yr);
+  const iy=t.closest('[data-iy]');if(iy)return openImg('year',iy.dataset.iy,true);
+  if(t.closest('#yrLater')){ui.yrHidden=yearOfBanner();saveUi();return banners()}
   const o=t.closest('[data-open]');if(o)return openDetail(o.dataset.open);
   const ed=t.closest('[data-edit]');if(ed)return openForm(ed.dataset.edit);
   const de=t.closest('[data-del]');if(de){const i=data.findIndex(x=>x.id===de.dataset.del);if(i<0)return;lastDeleted={item:data[i],i};data.splice(i,1);settings.lastChange=Date.now();await save();hide(true);render();return toast(`«${lastDeleted.item.name}» borrada`,true)}
@@ -1419,6 +1696,33 @@ document.addEventListener('click',async e=>{
   const cp=t.closest('[data-copy]');if(cp){const d=data.find(x=>x.id===cp.dataset.copy);if(!d)return;try{await navigator.clipboard.writeText(summary(d));toast('Resumen copiado')}catch(err){toast('No se pudo copiar')}return}
 });
 $('dataBtn').addEventListener('click',openData);
+$('f-gpxBtn').addEventListener('click',()=>$('f-gpxFile').click());
+$('f-gpxRm').addEventListener('click',()=>{draft.trk=null;gpxUI('Track quitado. Los datos que rellenó se quedan; cámbialos si quieres.');$('f-gpxBtn').focus()});
+$('f-gpxFile').addEventListener('change',async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  if(f.size>MAX_GPX){gpxUI('El archivo es demasiado grande para ser un track.');return}
+  gpxUI('Leyendo el track…');
+  try{
+    const g=parseGPX(await f.text());draft.trk=g.trk;
+    const got=[];
+    if(g.dist>0){$('f-dist').value=Math.min(300,Math.round(g.dist*10)/10);got.push(n0(Math.round(g.dist*10)/10)+' km')}
+    if(g.gain!==null){$('f-gain').value=Math.min(9000,g.gain);got.push('+'+n0(g.gain)+' m')}
+    if(g.mins>0){$('f-time').value=fmtTime(Math.min(5999,g.mins));got.push(fmtTime(Math.min(5999,g.mins))+' h')}
+    if(g.maxE>0&&!$('f-alt').value)$('f-alt').value=Math.min(8849,Math.round(g.maxE));
+    if(g.date&&!editId&&g.date<=today()&&validDate(g.date))$('f-date').value=g.date;
+    ['f-dist','f-gain','f-time','f-alt','f-date'].forEach(id=>{$(id).removeAttribute('aria-invalid')});$('f-err').hidden=true;
+    gpxUI(got.length?`Track leído: ${got.join(' · ')}. Revisa los datos antes de guardar.`:'Track leído, pero no trae distancia ni altitudes.');
+  }catch(err){gpxUI('No se ha podido leer. Comprueba que sea un archivo GPX con un recorrido.')}
+});
+$('imgSave').addEventListener('click',async()=>{
+  if(!imgCur)return;const r=await saveBlob(imgCur.blob,imgCur.name);
+  $('imgMsg').textContent=r==='ok'?'Imagen descargada.':r==='declined'?'Descarga cancelada.':'Aquí no se puede descargar; mantén pulsada la imagen o haz una captura.';$('imgMsg').className=r==='ok'?'small okmsg':'small';
+});
+$('imgShare').addEventListener('click',async()=>{
+  if(!imgCur)return;
+  try{await navigator.share({files:[new File([imgCur.blob],imgCur.name,{type:imgCur.blob.type})],title:imgCur.title})}
+  catch(e){if(e&&e.name!=='AbortError'){$('imgMsg').textContent='No se pudo compartir; descárgala y compártela desde la galería.';$('imgMsg').className='small'}}
+});
 $('exportBtn').addEventListener('click',exportData);
 $('coverBtn').addEventListener('click',openCover);
 $('coverFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const id=await addPhoto(await compress(f,2000));const old=settings.coverCustom;settings.coverCustom=id;await setCover(id);if(old&&old!==id)gc()}catch(err){toast('No se pudo leer la imagen')}});
@@ -1430,6 +1734,7 @@ window.addEventListener('popstate',()=>{
   if(ignorePop){ignorePop=false;if(pendingHash){const h=pendingHash;pendingHash=null;location.hash=h}return}
   if(stack.length){sheetHist=false;if(stack.some(x=>x.v==='formVeil')&&!$('f-discard').hidden){hide(true,true);return}
     const top=stack[stack.length-1];if(top.v==='formVeil'&&formState()!==formSnap){try{history.pushState({dcSheet:1},'');sheetHist=true}catch(e){}$('f-discard').hidden=false;$('f-keep').focus();return}
+    if(stack.length>1){hide(false,true);try{history.pushState({dcSheet:1},'');sheetHist=true}catch(e){}return}
     hide(true,true)}
 });
 const skyObs=new ResizeObserver(()=>sky());skyObs.observe($('fig'));

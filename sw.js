@@ -1,6 +1,6 @@
 // Diario de cumbres: funcionamiento sin conexión.
 // Al publicar cambios en index.html, sube el número de VERSION para que los móviles se actualicen.
-const VERSION = 'cumbres-v9';
+const VERSION = 'cumbres-v10';
 const SHELL = [
   './',
   './index.html',

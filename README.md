@@ -6,6 +6,8 @@ App personal para apuntar las cumbres que subes: fotos, retos, techos de España
 - No usa cuentas ni servidores: los datos y las fotos se guardan solo en el dispositivo.
 - Sin cookies, sin analítica y sin peticiones a otros servidores: la tipografía Geist va incluida en la app.
 - Para no perder nada, haz de vez en cuando una copia desde **Ajustes y datos**.
+- Importa tracks GPX: rellena distancia, desnivel y tiempo, y dibuja el recorrido y el perfil.
+- Imágenes para compartir: la ficha de cada cumbre y el resumen de tu año en la montaña.
 - Tema claro, oscuro o automático.
 
 Textos legales dentro de la app: [Privacidad y cookies](https://ignacioddv.github.io/diario-cumbres/#privacidad) · [Aviso legal](https://ignacioddv.github.io/diario-cumbres/#aviso-legal).
